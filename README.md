@@ -2,10 +2,10 @@
 
 > A premium, glassmorphic cross-platform application launcher designed specifically for secondary/auxiliary displays. Automatically detects small screen connections, moves the window to them, and provides programmable widgets to launch folders, direct binaries, and shell processes with active log monitoring.
 
-[![GitHub Release](https://img.shields.io/github/v/release/akash/kontroller?color=7c4dff&style=for-the-badge)](https://github.com/akash/kontroller/releases)
-[![Build & Release Status](https://img.shields.io/github/actions/workflow/status/akash/kontroller/release.yml?branch=main&style=for-the-badge&logo=github-actions)](https://github.com/akash/kontroller/actions)
-[![Platform Support](https://img.shields.io/badge/platform-windows%20%7C%20macos%20%7C%20linux-blueviolet?style=for-the-badge)](https://github.com/akash/kontroller)
-[![License](https://img.shields.io/github/license/akash/kontroller?color=blue&style=for-the-badge)](LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/unbakedpixel/Kontroller?color=7c4dff&style=for-the-badge)](https://github.com/unbakedpixel/Kontroller/releases)
+[![Build & Release Status](https://img.shields.io/github/actions/workflow/status/unbakedpixel/Kontroller/release.yml?branch=main&style=for-the-badge&logo=github-actions)](https://github.com/unbakedpixel/Kontroller/actions)
+[![Platform Support](https://img.shields.io/badge/platform-windows%20%7C%20macos%20%7C%20linux-blueviolet?style=for-the-badge)](https://github.com/unbakedpixel/Kontroller)
+[![License](https://img.shields.io/github/license/unbakedpixel/Kontroller?color=blue&style=for-the-badge)](LICENSE)
 
 ---
 
@@ -40,15 +40,30 @@ graph TD
 
 ## 🚀 Getting Started
 
-### Prerequisites
+### 📦 Installation (Pre-built Release)
 
+The easiest way to get started is by using our pre-built installers:
+
+1. Go to the [Releases](https://github.com/unbakedpixel/Kontroller/releases) page.
+2. Download the appropriate package for your Operating System:
+   - **Windows**: `.exe` (NSIS Installer) or portable unpacked zip.
+   - **macOS**: `.dmg` (Apple Silicon or Intel).
+   - **Linux**: `.AppImage` (Universal Linux package).
+3. Run the installer or binary. The app will launch silently in your native system tray menu.
+
+---
+
+### 🛠️ Building from Source (Developers)
+
+If you'd like to customize Kontroller or build it yourself, follow these steps:
+
+#### Prerequisites
 Ensure you have [Node.js](https://nodejs.org) (v18 or higher) installed on your system.
 
-### Installation
-
+#### Setup & Build
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/akash/kontroller.git
+   git clone https://github.com/unbakedpixel/Kontroller.git
    cd kontroller
    ```
 
@@ -57,9 +72,25 @@ Ensure you have [Node.js](https://nodejs.org) (v18 or higher) installed on your 
    npm install
    ```
 
-### Running in Development Mode
+3. **Compile the React frontend**:
+   ```bash
+   npm run build
+   ```
 
-Run the React frontend and Electron in concurrent development mode:
+4. **Package the binaries**:
+   ```bash
+   # Windows
+   npm run package:win
+
+   # macOS
+   npm run package:mac
+
+   # Linux
+   npm run package:linux
+   ```
+
+#### Running in Development Mode
+To run with live reload during development:
 
 ```bash
 # Terminal 1: Start React Dev Server (Vite)
@@ -67,25 +98,6 @@ npm run dev
 
 # Terminal 2: Start Electron with hot reload target
 npm run dev:electron
-```
-
-### Compiling Locally
-
-Compile the React frontend and build production binaries for your current platform:
-
-```bash
-# Build React app
-npm run build
-
-# Package Electron app
-# Windows
-npm run package:win
-
-# macOS
-npm run package:mac
-
-# Linux
-npm run package:linux
 ```
 
 ---
