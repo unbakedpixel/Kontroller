@@ -1,11 +1,15 @@
 {
   "name": "kontroller",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "main": "backend/electron.js",
   "description": "Premium glassmorphic secondary screen application launcher",
   "author": "Akash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/unbakedpixel/Kontroller.git"
+  },
   "scripts": {
     "dev": "vite",
     "dev:electron": "electron backend/electron.js --dev",
@@ -48,6 +52,11 @@
     "productName": "Kontroller",
     "directories": {
       "output": "release"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "unbakedpixel",
+      "repo": "Kontroller"
     },
     "files": [
       "dist/**/*",
